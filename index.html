@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài đọc song ngữ</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background-color: #ffd6ba;
+  padding: 15px;
+  color: #7a4e3e;
+}
+
+.header-left {
+  position: absolute;
+  left: 15px;
+}
+
+.header-left a {
+  text-decoration: none;
+  color: #7a4e3e;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.header-left a:hover {
+  color: #ff6b6b;
+}
+
+.header-center {
+  font-size: 26px;
+  text-align: center;
+}
+
+body {
+  font-family: Arial;
+  background-color: #fff8f0;
+  margin: 0;
+  text-align: center;
+}
+
+/* HEADER */
+header {
+  background-color: #ffd6ba;
+  padding: 15px;
+  color: #7a4e3e;
+}
+
+.header-center {
+  font-size: 28px;
+}
+
+/* BUTTON */
+.controls {
+  margin: 20px;
+}
+
+button {
+  padding: 10px 16px;
+  margin: 5px;
+  font-size: 16px;
+  border: none;
+  border-radius: 8px;
+  background-color: #a0e7e5;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #ffb3ba;
+}
+
+/* CONTENT */
+.container {
+  width: 80%;
+  margin: auto;
+  text-align: left;
+  font-size: 22px;
+}
+
+.pair {
+  margin-bottom: 12px;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.pair.active {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  transform: scale(1.02);
+}
+
+/* EN */
+.en {
+  background: #d8f3dc;
+  padding: 12px;
+}
+
+/* VI */
+.vi {
+  background: #e3fdfd;
+  padding: 12px;
+  font-style: italic;
+  display: none;
+}
+
+/* footer */
+footer {
+  margin-top: 30px;
+  padding: 20px;
+  background: #fff0e1;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-left">
+    <a href="https://ketng91.github.io/khoathpt_Luyendocsongngu/#">
+      <i class="fa-solid fa-house"></i> Home
+    </a>
+  </div>
+
+  <div class="header-center">
+    LUYỆN ĐỌC DỊCH - Extreme heat
+  </div>
+</header>
+
+<div class="controls">
+  <button onclick="autoPlay()">▶ Auto đọc</button>
+  <button onclick="stopAuto()">⏹ Dừng</button>
+
+<button onclick="toggleAllVI()" id="toggleBtn">Hiện bản dịch</button>
+</div>
+
+<div class="container">
+
+<div class="pair" onclick="toggleVI(this)">
+  <div class="en">
+    As Ho Chi Minh City grapples with record-breaking heatwaves, schools must innovate to protect students from extreme heat.
+  </div>
+  <div class="vi">
+    Khi Thành phố Hồ Chí Minh phải đối mặt với những đợt nắng nóng kỷ lục, các trường học buộc phải đổi mới để bảo vệ học sinh khỏi nhiệt độ cực đoan.
+  </div>
+</div>
+
+<div class="pair" onclick="toggleVI(this)">
+  <div class="en">
+    It involves redesigning schedules and infrastructure to mitigate rising temperatures.
+  </div>
+  <div class="vi">
+    Điều này bao gồm việc thiết kế lại thời khóa biểu và cơ sở hạ tầng nhằm giảm thiểu tác động của nhiệt độ ngày càng tăng.
+  </div>
+</div>
+
+<div class="pair" onclick="toggleVI(this)">
+  <div class="en">
+    Officials emphasize that structural modifications, including reflective roofing and vertical gardens, are a cornerstone of this approach.
+  </div>
+  <div class="vi">
+    Các quan chức nhấn mạnh rằng những thay đổi về kết cấu, bao gồm mái phản nhiệt và vườn thẳng đứng, là nền tảng cốt lõi của cách tiếp cận này.
+  </div>
+</div>
+
+<div class="pair" onclick="toggleVI(this)">
+  <div class="en">
+    Additionally, real-time data on classroom humidity, heat index and hydration levels allows principals to refine school activities to meet children's physical endurance.
+  </div>
+  <div class="vi">
+    Ngoài ra, dữ liệu theo thời gian thực về độ ẩm lớp học, chỉ số nhiệt và mức độ hydrat hóa cho phép hiệu trưởng điều chỉnh các hoạt động học đường phù hợp với sức chịu đựng thể chất của trẻ em.
+  </div>
+</div>
+
+<div class="pair" onclick="toggleVI(this)">
+  <div class="en">
+    One critical aspect is the "flexible timetable".
+  </div>
+  <div class="vi">
+    Một yếu tố quan trọng là “thời khóa biểu linh hoạt”.
+  </div>
+</div>
+
+<div class="pair" onclick="toggleVI(this)">
+  <div class="en">
+    This ensures physical education occurs in the early morning, leaving peak heat hours for indoor activities regardless of traditions.
+  </div>
+  <div class="vi">
+    Điều này đảm bảo các tiết thể dục diễn ra vào sáng sớm, trong khi khoảng thời gian nắng nóng cao điểm được dành cho các hoạt động trong nhà bất kể thói quen truyền thống trước đây.
+  </div>
+</div>
+
+<div class="pair" onclick="toggleVI(this)">
+  <div class="en">
+    By avoiding sun exposure, schools foster a safer environment.
+  </div>
+  <div class="vi">
+    Bằng cách hạn chế tiếp xúc với ánh nắng, trường học tạo ra môi trường an toàn hơn.
+  </div>
+</div>
+
+<div class="pair" onclick="toggleVI(this)">
+  <div class="en">
+    Automated sensors provide early warnings of heat exhaustion, so teachers do not wait for emergencies to intervene.
+  </div>
+  <div class="vi">
+    Các cảm biến tự động cung cấp cảnh báo sớm về tình trạng kiệt sức do nhiệt, giúp giáo viên không phải chờ đến khi xảy ra khẩn cấp mới can thiệp.
+  </div>
+</div>
+
+<div class="pair" onclick="toggleVI(this)">
+  <div class="en">
+    This helps curtail the risk of heatstroke and safeguard student health.
+  </div>
+  <div class="vi">
+    Điều này giúp hạn chế nguy cơ sốc nhiệt và bảo vệ sức khỏe học sinh.
+  </div>
+</div>
+
+<div class="pair" onclick="toggleVI(this)">
+  <div class="en">
+    Practical solutions also promote comfort through "green insulation."
+  </div>
+  <div class="vi">
+    Các giải pháp thực tiễn cũng nâng cao sự thoải mái thông qua “cách nhiệt xanh”.
+  </div>
+</div>
+
+<div class="pair" onclick="toggleVI(this)">
+  <div class="en">
+    Many schools replaced concrete with grass and trees for natural cooling.
+  </div>
+  <div class="vi">
+    Nhiều trường học đã thay thế bê tông bằng cỏ và cây xanh để làm mát tự nhiên.
+  </div>
+</div>
+
+<div class="pair" onclick="toggleVI(this)">
+  <div class="en">
+    Specialized ventilation allows buildings to capture breeze, and heat-absorbent materials provide a temperature drop.
+  </div>
+  <div class="vi">
+    Hệ thống thông gió chuyên biệt giúp các tòa nhà đón gió, trong khi vật liệu hấp thụ nhiệt góp phần làm giảm nhiệt độ.
+  </div>
+</div>
+
+<div class="pair" onclick="toggleVI(this)">
+  <div class="en">
+    It enhances concentration while reducing energy costs.
+  </div>
+  <div class="vi">
+    Điều này giúp tăng khả năng tập trung đồng thời giảm chi phí năng lượng.
+  </div>
+</div>
+
+<div class="pair" onclick="toggleVI(this)">
+  <div class="en">
+    In schools with limited budgets, such biological breakthroughs keep cooling projects economically viable.
+  </div>
+  <div class="vi">
+    Ở những trường có ngân sách hạn chế, các giải pháp sinh thái như vậy giúp các dự án làm mát vẫn khả thi về mặt tài chính.
+  </div>
+</div>
+
+<div class="pair" onclick="toggleVI(this)">
+  <div class="en">
+    The microclimate record remains key in long-term planning.
+  </div>
+  <div class="vi">
+    Hồ sơ vi khí hậu vẫn đóng vai trò then chốt trong việc lập kế hoạch dài hạn.
+  </div>
+</div>
+
+<div class="pair" onclick="toggleVI(this)">
+  <div class="en">
+    Maintenance logs and archives record the effectiveness of cooling methods.
+  </div>
+  <div class="vi">
+    Nhật ký bảo trì và dữ liệu lưu trữ ghi lại hiệu quả của các phương pháp làm mát.
+  </div>
+</div>
+
+<div class="pair" onclick="toggleVI(this)">
+  <div class="en">
+    Analytical tools evaluate weather patterns to forecast future needs and identify heat-trap areas.
+  </div>
+  <div class="vi">
+    Các công cụ phân tích đánh giá mô hình thời tiết để dự báo nhu cầu tương lai và xác định các khu vực giữ nhiệt.
+  </div>
+</div>
+
+<div class="pair" onclick="toggleVI(this)">
+  <div class="en">
+    This allows departments to anticipate challenges, optimize resource distribution, and prepare for extreme weather events.
+  </div>
+  <div class="vi">
+    Điều này cho phép các cơ quan dự đoán thách thức, tối ưu hóa việc phân bổ nguồn lực và chuẩn bị cho các hiện tượng thời tiết cực đoan.
+  </div>
+</div>
+
+<div class="pair" onclick="toggleVI(this)">
+  <div class="en">
+    In addition, these insights provide a scientific basis for future policy adjustments, ensuring that schools can continuously refine their strategies in response to evolving climate conditions.
+  </div>
+  <div class="vi">
+    Ngoài ra, những dữ liệu này cung cấp cơ sở khoa học cho việc điều chỉnh chính sách trong tương lai, đảm bảo rằng các trường học có thể liên tục hoàn thiện chiến lược để thích ứng với điều kiện khí hậu thay đổi.
+  </div>
+</div>
+
+<div class="pair" onclick="toggleVI(this)">
+  <div class="en">
+    Over time, such a proactive approach will contribute to building a more adaptive and sustainable educational environment.
+  </div>
+  <div class="vi">
+    Về lâu dài, cách tiếp cận chủ động như vậy sẽ góp phần xây dựng một môi trường giáo dục thích ứng và bền vững hơn.
+  </div>
+</div>
+
+</div>
+<footer>© Lớp Anh thầy Kết</footer>
+
+<script>
+let showAll = false;
+
+function toggleAllVI() {
+  const viList = document.querySelectorAll('.vi');
+  const btn = document.getElementById('toggleBtn');
+
+  showAll = !showAll;
+
+  viList.forEach(v => {
+    v.style.display = showAll ? 'block' : 'none';
+  });
+
+  btn.innerText = showAll ? 'Ẩn bản dịch' : 'Hiện bản dịch';
+}
+
+/* ===== TOGGLE DỊCH TỪNG CÂU ===== */
+function toggleVI(el) {
+  const vi = el.querySelector('.vi');
+  vi.style.display = (vi.style.display === 'block') ? 'none' : 'block';
+}
+
+/* ===== SPEECH ===== */
+function speak(text) {
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'en-US';
+  utter.rate = 0.9;
+  speechSynthesis.speak(utter);
+}
+
+/* DOUBLE CLICK ĐỂ NGHE */
+document.querySelectorAll('.pair').forEach(pair => {
+  pair.addEventListener('dblclick', () => {
+    const text = pair.querySelector('.en').innerText;
+    speechSynthesis.cancel();
+    speak(text);
+  });
+});
+
+/* ===== AUTO ĐỌC ===== */
+let index = 0;
+let interval;
+
+function autoPlay() {
+  const pairs = document.querySelectorAll('.pair');
+  index = 0;
+
+  speechSynthesis.cancel();
+
+  interval = setInterval(() => {
+    if (index >= pairs.length) {
+      clearInterval(interval);
+      return;
+    }
+
+    const text = pairs[index].querySelector('.en').innerText;
+    speak(text);
+
+    index++;
+  }, 3500);
+}
+
+function stopAuto() {
+  clearInterval(interval);
+  speechSynthesis.cancel();
+}
+</script>
+
+</body>
+</html>
